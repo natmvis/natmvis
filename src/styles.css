@@ -71,18 +71,20 @@ main { overflow:hidden; }
   .hero-title span:nth-child(2) { margin-right:0; }
   .hero-title span:last-child { margin-right:0; }
   .hero-note { top:auto; bottom:24%; left:26px; max-width:calc(100vw - 52px); font-size:14px; }
-  .works { height:max(780px,100svh); min-height:780px; }
-  .works-title { left:7%; top:20%; font-size:clamp(58px,13vw,96px); }
-  .works-copy { top:auto; bottom:6%; left:7%; right:7%; transform:none; width:auto; padding:0; font-size:clamp(17px,4.2vw,21px); text-align:left; }
+  .works { display:flex; flex-direction:column; gap:22px; height:auto; min-height:0; padding:28px 0 36px; }
+  .works-video { position:relative; inset:auto; order:1; width:100%; height:auto; aspect-ratio:4 / 3; object-fit:contain; }
+  .works-title { position:static; order:0; margin:0 7%; font-size:clamp(58px,13vw,96px); }
+  .works-copy { position:static; order:2; transform:none; width:auto; margin:0 7%; padding:0; font-size:clamp(17px,4.2vw,21px); text-align:left; }
   .works-copy p { margin-bottom:12px; }
   .audience { min-height:800px; height:100svh; }
   .audience-content { width:78%; margin-left:9%; }
   .audience-content h2 { margin-bottom:55px; font-size:clamp(48px,10vw,70px); }
   .audience-points { font-size:clamp(18px,4.5vw,23px); }
   .audience-points p { margin-bottom:27px; }
-  .format { min-height:820px; height:100svh; }
-  .format-title { top:26px; right:10%; font-size:clamp(56px,12vw,82px); }
-  .format-points { top:42%; left:9%; right:9%; font-size:clamp(17px,4.2vw,21px); }
+  .format { display:flex; flex-direction:column; gap:22px; min-height:0; height:auto; padding:28px 0 38px; }
+  .format-video { position:relative; inset:auto; order:1; width:100%; height:auto; aspect-ratio:16 / 9; object-fit:contain; }
+  .format-title { position:static; order:0; align-self:flex-end; margin:0 10%; font-size:clamp(56px,12vw,82px); }
+  .format-points { position:static; order:2; margin:0 9%; font-size:clamp(17px,4.2vw,21px); }
   .format-points li { margin-bottom:20px; }
   .program { display:flex; flex-direction:column; align-items:stretch; padding:85px 8% 55px; }
   .program-title { position:static; margin:0 0 70px; font-size:clamp(67px,14vw,100px); }
@@ -102,9 +104,9 @@ main { overflow:hidden; }
 @media (max-width:420px) {
   .hero-title { font-size:16vw; }
   .hero-note { bottom:20%; }
-  .works { min-height:760px; }
+  .works { min-height:0; }
   .audience { min-height:760px; }
-  .format { min-height:760px; }
+  .format { min-height:0; }
   .ready-copy { width:94%; margin-top:490px; }
 }
 @media (prefers-reduced-motion: no-preference) {

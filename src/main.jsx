@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import './styles.css';
 
@@ -19,6 +19,16 @@ const modules = [
   ['06. EDITING & SOUND', 'Монтаж, робота зі звуком та фінальна збірка відео.'],
   ['07. AI PRODUCT TRANSFER', 'Практика перенесення реальних товарів на AI-модель. Практичні приклади на основі fashion та lingerie.'],
   ['08. AI PHOTOSHOOT CREATION', 'Створення AI-фотосесій для себе зі своєю зовнішністю або для інших людей.'],
+];
+
+const faqItems = [
+  ['Що знадобиться для проходження навчання?', 'Підписка на Higgsfield для AI-генерацій, а також ChatGPT або Claude для роботи з ідеями та промптами.'],
+  ['Скільки триває доступ до навчання?', 'Доступ до всіх уроків і навчальних матеріалів залишається у вас назавжди.'],
+  ['Чи підійде курс новачкам?', 'Так! Навчання підійде навіть тим, хто раніше не працював з AI. Ми поступово пройдемо шлях від ідеї до готового відео.'],
+  ['Чи буде навчання корисним, якщо я вже працюю з AI?', 'Так. Я покажу власний творчий процес, підхід до створення візуальних концепцій, зображень і відео. Якщо вам близький мій стиль та подобаються мої роботи, вам буде цікаво познайомитися з моїм підходом до створення AI-відео.'],
+  ['Коли я отримаю доступ до курсу?', 'Одразу після оплати ви отримаєте доступ до закритого Telegram-каналу з усіма уроками та матеріалами.'],
+  ['У якому форматі проходитиме навчання?', 'Записані відеоуроки з демонстрацією робочого процесу на екрані, а також додаткові PDF-файли та корисні матеріали.'],
+  ['Як відбуватиметься розбір фінальної роботи?', 'Ви зможете надіслати мені свою фінальну відеороботу в Telegram, щоб ми розібрали її та обговорили можливості для покращення.'],
 ];
 
 const sectionLinks = [
@@ -43,6 +53,7 @@ function PurchaseLink({ className = '', children }) {
 }
 
 function App() {
+  const [openFaq, setOpenFaq] = useState(null);
   return (
     <>
       <nav className="section-nav" aria-label="Навігація по розділах">
@@ -93,6 +104,29 @@ function App() {
           <h2 className="display program-title">THE<br />PROGRAM</h2>
           <div className="module-list">
             {modules.map(([title, text]) => <article className="module" key={title}><h3>{title}</h3><p>{text}</p></article>)}
+          </div>
+        </section>
+
+        <section className="faq section-dark" id="faq">
+          <h2 className="display faq-title">FAQ</h2>
+          <div className="faq-list">
+            {faqItems.map(([question, answer], index) => (
+              <article className="faq-item" key={question}>
+                <button
+                  className="faq-question"
+                  type="button"
+                  aria-expanded={openFaq === index}
+                  aria-controls={`faq-answer-${index}`}
+                  onClick={() => setOpenFaq(openFaq === index ? null : index)}
+                >
+                  <span>{question}</span>
+                  <span className="faq-indicator" aria-hidden="true">{openFaq === index ? '−' : '+'}</span>
+                </button>
+                <div className="faq-answer serif" id={`faq-answer-${index}`} hidden={openFaq !== index}>
+                  <p>{answer}</p>
+                </div>
+              </article>
+            ))}
           </div>
         </section>
 

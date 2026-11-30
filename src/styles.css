@@ -56,6 +56,7 @@ main { overflow:hidden; }
 .ready-copy p { margin:0 0 26px; }
 .footer { position:relative; height:100svh; min-height:700px; background:#f5f4f1; color:#111; }
 .footer-cta { position:absolute; top:10%; left:11%; text-decoration:none; font-size:clamp(52px,4.8vw,92px); }
+.footer-instructions { position:absolute; top:21%; left:11%; width:min(480px,34%); margin:0; color:rgba(17,17,17,.68); font-size:clamp(13px,1vw,16px); line-height:1.4; }
 .social { position:absolute; top:49%; left:50%; transform:translate(-50%,-50%); display:flex; flex-direction:column; align-items:center; gap:14px; text-decoration:none; font-size:clamp(22px,1.6vw,31px); letter-spacing:-.04em; }
 .social svg { width:31px; height:31px; fill:none; stroke:currentColor; stroke-width:2; }
 .social .insta-dot { fill:currentColor; stroke:none; }
@@ -98,6 +99,7 @@ main { overflow:hidden; }
   .ready-copy p { margin-bottom:20px; }
   .footer { min-height:700px; height:85svh; }
   .footer-cta { left:8%; top:12%; font-size:clamp(42px,8vw,70px); }
+  .footer-instructions { left:8%; top:21%; width:84%; font-size:clamp(13px,3.4vw,15px); }
   .social { top:48%; }
   .footer-brand { right:8%; bottom:8%; font-size:clamp(49px,10vw,70px); }
 }

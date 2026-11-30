@@ -18,6 +18,7 @@ const modules = [
   ['05. CINEMATIC STORYTELLING', 'Композиція, плани, ракурси, послідовність кадрів та побудова візуальної історії.'],
   ['06. EDITING & SOUND', 'Монтаж, робота зі звуком та фінальна збірка відео.'],
   ['07. AI PRODUCT TRANSFER', 'Практика перенесення реальних товарів на AI-модель. Практичні приклади на основі fashion та lingerie.'],
+  ['08. AI PHOTOSHOOT CREATION', 'Створення AI-фотосесій для себе зі своєю зовнішністю або для інших людей.'],
 ];
 
 const sectionLinks = [
@@ -84,7 +85,7 @@ function App() {
             <li>— Записані відеоуроки в Telegram з демонстрацією робочого процесу на екрані.</li>
             <li>— Практичні приклади та додаткові навчальні матеріали.</li>
             <li>— Навчання у власному темпі.</li>
-            <li>— Персональний фідбек на фінальну відеороботу.</li>
+            <li>Відгук на фінальну відеороботу</li>
           </ul>
         </section>
 
@@ -110,6 +111,7 @@ function App() {
 
         <footer className="footer" id="footer">
           <PurchaseLink className="footer-cta display">КУПИТИ ЗАРАЗ</PurchaseLink>
+          <p className="footer-instructions serif">Натискай «КУПИТИ ЗАРАЗ», напиши в Telegram «Хочу придбати курс» та після оплати отримай доступ до закритого Telegram-каналу з усіма уроками.</p>
           <a className="social" href={INSTAGRAM_URL} target="_blank" rel="noreferrer" aria-label="Instagram">
             <span>SOCIAL</span>
             <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle className="insta-dot" cx="18" cy="6" r="1"/></svg>
